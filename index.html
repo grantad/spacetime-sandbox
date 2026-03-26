@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spacetime Sandbox - General Relativity Visualizer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="canvas"></canvas>
+
+    <div id="ui-overlay">
+      <div id="title-bar">
+        <h1>Spacetime Sandbox</h1>
+        <p class="subtitle">Visualize how mass curves spacetime</p>
+      </div>
+
+      <div id="controls">
+        <div class="control-section">
+          <h3>Place Objects</h3>
+          <div class="button-group">
+            <button id="btn-planet" class="tool-btn active" data-mass="1" title="Planet (1 solar mass)">
+              <span class="icon">&#127758;</span> Planet
+            </button>
+            <button id="btn-star" class="tool-btn" data-mass="5" title="Star (5 solar masses)">
+              <span class="icon">&#9733;</span> Star
+            </button>
+            <button id="btn-blackhole" class="tool-btn" data-mass="20" title="Black Hole (20 solar masses)">
+              <span class="icon">&#9679;</span> Black Hole
+            </button>
+          </div>
+        </div>
+
+        <div class="control-section">
+          <h3>Launch Particles</h3>
+          <div class="button-group">
+            <button id="btn-photon" class="tool-btn" title="Launch a photon (light ray)">
+              <span class="icon">&#10024;</span> Photon
+            </button>
+            <button id="btn-asteroid" class="tool-btn" title="Launch a test mass">
+              <span class="icon">&#9737;</span> Test Mass
+            </button>
+          </div>
+        </div>
+
+        <div class="control-section">
+          <h3>View Mode</h3>
+          <div class="button-group">
+            <button id="btn-gr" class="tool-btn mode-btn active" title="General Relativity (curved spacetime)">
+              GR (Curved)
+            </button>
+            <button id="btn-newton" class="tool-btn mode-btn" title="Newtonian (flat space + force)">
+              Newton (Flat)
+            </button>
+          </div>
+        </div>
+
+        <div class="control-section">
+          <label for="mass-slider">Selected Mass: <span id="mass-value">1.0</span>x</label>
+          <input type="range" id="mass-slider" min="0.1" max="50" step="0.1" value="1">
+        </div>
+
+        <div class="control-section">
+          <label for="grid-density">Grid Detail: <span id="grid-value">80</span></label>
+          <input type="range" id="grid-density" min="30" max="150" step="10" value="80">
+        </div>
+
+        <div class="control-section">
+          <button id="btn-clear" class="tool-btn danger">Clear All</button>
+          <button id="btn-pause" class="tool-btn">Pause</button>
+        </div>
+      </div>
+
+      <div id="info-panel">
+        <h3>Physics Info</h3>
+        <div id="info-content">
+          <p>Click on the grid to place massive objects. Watch spacetime curve around them.</p>
+          <p>Launch photons or test masses to see them follow geodesics &mdash; the straightest possible paths through curved spacetime.</p>
+          <p><strong>Toggle GR vs Newton</strong> to compare Einstein's geometric gravity with Newton's force-based model.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="tooltip" class="hidden"></div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

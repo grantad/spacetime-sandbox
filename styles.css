@@ -1,0 +1,246 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0a0a1a;
+  color: #e0e0e0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+
+#app {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+#canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#ui-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+}
+
+#title-bar {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+#title-bar h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 0 20px rgba(100, 180, 255, 0.5);
+  letter-spacing: 0.05em;
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: #8ab4f8;
+  margin-top: 4px;
+}
+
+#controls {
+  position: absolute;
+  top: 80px;
+  left: 16px;
+  width: 220px;
+  background: rgba(15, 15, 35, 0.9);
+  border: 1px solid rgba(100, 180, 255, 0.15);
+  border-radius: 12px;
+  padding: 16px;
+  pointer-events: auto;
+  backdrop-filter: blur(10px);
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+}
+
+.control-section {
+  margin-bottom: 16px;
+}
+
+.control-section:last-child {
+  margin-bottom: 0;
+}
+
+.control-section h3 {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #8ab4f8;
+  margin-bottom: 8px;
+}
+
+.control-section label {
+  font-size: 0.8rem;
+  color: #aaa;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tool-btn {
+  background: rgba(40, 40, 80, 0.8);
+  border: 1px solid rgba(100, 180, 255, 0.2);
+  color: #ccc;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex: 1;
+  min-width: 80px;
+  text-align: center;
+}
+
+.tool-btn:hover {
+  background: rgba(60, 60, 120, 0.9);
+  border-color: rgba(100, 180, 255, 0.5);
+  color: #fff;
+}
+
+.tool-btn.active {
+  background: rgba(50, 100, 200, 0.5);
+  border-color: #4a9eff;
+  color: #fff;
+  box-shadow: 0 0 10px rgba(74, 158, 255, 0.3);
+}
+
+.tool-btn.danger {
+  border-color: rgba(255, 80, 80, 0.3);
+}
+
+.tool-btn.danger:hover {
+  background: rgba(180, 40, 40, 0.5);
+  border-color: rgba(255, 80, 80, 0.6);
+}
+
+.icon {
+  margin-right: 4px;
+}
+
+input[type="range"] {
+  width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: rgba(100, 180, 255, 0.2);
+  border-radius: 2px;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #4a9eff;
+  cursor: pointer;
+  box-shadow: 0 0 6px rgba(74, 158, 255, 0.5);
+}
+
+#info-panel {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  width: 280px;
+  background: rgba(15, 15, 35, 0.9);
+  border: 1px solid rgba(100, 180, 255, 0.15);
+  border-radius: 12px;
+  padding: 16px;
+  pointer-events: auto;
+  backdrop-filter: blur(10px);
+}
+
+#info-panel h3 {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #8ab4f8;
+  margin-bottom: 8px;
+}
+
+#info-content p {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #aaa;
+  margin-bottom: 8px;
+}
+
+#info-content p:last-child {
+  margin-bottom: 0;
+}
+
+#info-content strong {
+  color: #e0e0e0;
+}
+
+#tooltip {
+  position: absolute;
+  background: rgba(15, 15, 35, 0.95);
+  border: 1px solid rgba(100, 180, 255, 0.3);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.78rem;
+  color: #ccc;
+  pointer-events: none;
+  z-index: 100;
+  max-width: 200px;
+}
+
+#tooltip.hidden {
+  display: none;
+}
+
+/* Scrollbar */
+#controls::-webkit-scrollbar {
+  width: 4px;
+}
+
+#controls::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#controls::-webkit-scrollbar-thumb {
+  background: rgba(100, 180, 255, 0.2);
+  border-radius: 2px;
+}
+
+@media (max-width: 768px) {
+  #controls {
+    width: 180px;
+    padding: 12px;
+    top: 70px;
+  }
+
+  #info-panel {
+    width: 220px;
+    padding: 12px;
+  }
+
+  .tool-btn {
+    font-size: 0.7rem;
+    padding: 5px 8px;
+  }
+}
