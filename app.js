@@ -373,9 +373,14 @@ function updateLaunchArrow(start, end) {
 // ── Event Handlers ───────────────────────────────────────────
 
 let isPlacingParticle = false;
+let mouseDownPos = null;
+let mouseDownTime = 0;
 
-canvas.addEventListener('mousedown', (e) => {
+canvas.addEventListener('pointerdown', (e) => {
   if (e.button !== 0) return;
+  mouseDownPos = { x: e.clientX, y: e.clientY };
+  mouseDownTime = Date.now();
+
   const point = getGridIntersection(e);
   if (!point) return;
 
@@ -390,7 +395,7 @@ canvas.addEventListener('mousedown', (e) => {
   }
 });
 
-canvas.addEventListener('mousemove', (e) => {
+canvas.addEventListener('pointermove', (e) => {
   if (!isPlacingParticle || !launchStart) return;
   const point = getGridIntersection(e);
   if (!point) return;
@@ -398,9 +403,10 @@ canvas.addEventListener('mousemove', (e) => {
   updateLaunchArrow(launchStart, end);
 });
 
-canvas.addEventListener('mouseup', (e) => {
+canvas.addEventListener('pointerup', (e) => {
   if (e.button !== 0) return;
 
+  // Handle particle launch completion
   if (isPlacingParticle && launchStart) {
     const point = getGridIntersection(e);
     if (point) {
@@ -422,8 +428,20 @@ canvas.addEventListener('mouseup', (e) => {
     launchStart = null;
     isPlacingParticle = false;
     controls.enabled = true;
+    mouseDownPos = null;
     return;
   }
+
+  // Detect a short, stationary click (not an orbit drag)
+  if (!mouseDownPos) return;
+  const dx = e.clientX - mouseDownPos.x;
+  const dy = e.clientY - mouseDownPos.y;
+  const dist = Math.sqrt(dx * dx + dy * dy);
+  const elapsed = Date.now() - mouseDownTime;
+  mouseDownPos = null;
+
+  // Only place mass if the mouse barely moved and click was quick (not an orbit gesture)
+  if (dist > 5 || elapsed > 400) return;
 
   // Place a mass
   if (state.selectedTool === 'planet' || state.selectedTool === 'star' || state.selectedTool === 'blackhole') {
